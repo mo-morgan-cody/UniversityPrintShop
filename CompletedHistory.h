@@ -1,7 +1,8 @@
 #pragma once
 
 #include "PrintQueue.h"
-
+#include <iostream>
+using namespace std;
 class CompletedHistory {
 private:
     struct HistoryNode {
@@ -18,4 +19,5 @@ public:
     void printForward();
     void printBackward();
     bool isEmpty();
+
 };

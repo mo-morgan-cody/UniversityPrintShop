@@ -1,5 +1,6 @@
 #pragma once
-
+#include <iostream>
+using namespace std;
 struct PrintJob {
     int jobID;
     int customerID;
