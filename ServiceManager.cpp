@@ -5,23 +5,21 @@ using namespace std;
 ServiceManager::ServiceManager() 
 {
     top = -1;
-    // Initialize services array with default values
-    services[0] = {1, "Black & White Printing", 2};
-    services[1] = {2, "Color Printing", 5};
-    services[2] = {3, "photo printing", 10};
+    services[0] = {1 , "black & white" , 2};
+    services[1] = {2 , "black & white" , 5};
+    services[2] = {3 , "black & white" , 10};
 }
 
 //Display Services
 void ServiceManager::displayServices() {
-    for (int i = 0; i < 3; i++) {
-        cout <<"Service Id:"<<services[i].serviceID << " -- "
-        <<"Service Name :" <<services[i].serviceName << " -- "
-        <<"Price of one page"<< services[i].pricePerPage << endl;
+    for(int i = 0 ; i < 3 ; i++){
+        cout<<"Service Id: "<<services[i].serviceID<<"--"<<
+            "Service Name: "<<services[i].serviceName<<"--"<<
+            "Service Cost Per Page"<<services[i].pricePerPage<<endl;
     }
 }
 //getting servise's price
-double ServiceManager::getPrice(int id)
-{
+double ServiceManager::getPrice(int id){
     for(int i = 0 ; i < 3 ; i++){
         if(services[i].serviceID == id){
             return services[i].pricePerPage;
@@ -62,8 +60,10 @@ void ServiceManager::updatePrice(int serviceIDv, double newPrice){
         }
     }
     //if the id of service didn't have found
-    cout<<"invalid service!"<<endl;
+    cout<<"Invalid Service Id!"<<endl;
 }
+
+
 // Undo Last Price Change
 void ServiceManager::undoPriceChange() {
     // check if stack is empty
