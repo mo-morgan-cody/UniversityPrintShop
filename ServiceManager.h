@@ -23,9 +23,8 @@ public:
     void displayServices();
     void updatePrice(int serviceIDv, double newPrice);
     void undoPriceChange();
-
+    string getServiceName(int id);
     double getPrice(int id);
-
     bool isStackEmpty();
     bool isStackFull();
 };

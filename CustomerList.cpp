@@ -14,6 +14,7 @@ bool CustomerList::findCustomer(int id){
     CustomerNode* s = head;
     while(s != nullptr){
         if(s->data.id == id){
+            cout<<"Customer Name Is: "<<s->data.name<<endl;
             return true;
         }
         s = s->next;

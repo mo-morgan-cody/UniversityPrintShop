@@ -19,12 +19,11 @@ void CompletedHistory::addCompletedJob(PrintQueue::PrintJob job){
         head = hn;
         tail = hn;
     }
-    // hn->next = head;
-    // head = hn;
-    // hn = head;
-    tail->next = hn;
-    hn->previous = tail;
-    tail = hn;
+    else{
+        tail->next = hn;
+        hn->previous = tail;
+        tail = hn;
+    }
     counter++;
 }
 //store number of stored completed jobs
@@ -32,30 +31,49 @@ int CompletedHistory::get_count(){
     return counter;
 }
 //print list forward
-void CompletedHistory::printForward(){
+void CompletedHistory::printForward(ServiceManager& sm){
     if(isEmpty()){
-        cout<<"No Completed Jobs to View"<<endl;
+        cout << "No completed jobs." << endl;
         return;
     }
+    cout << "Completed history: oldest first" << endl;
     HistoryNode *n = head;
     while(n != nullptr)
     {
-        cout<<"Job Id: "<<n->data.jobID<<endl;
-        cout<<"Customer Id: "<< n->data.customerID <<endl;
+        cout << n->data.jobID << " | Customer " << n->data.customerID
+             << " | " << sm.getServiceName(n->data.serviceID) << " | "
+             << n->data.pages;
+        if(n->data.pages == 1){
+            cout << " page";
+        }
+        else{
+            cout << " pages";
+        }
+        cout << " | EGP " << n->data.total << endl;
         n = n->next;
     }
 }
-//print from backward
-void CompletedHistory::printBackward(){
+
+//print list backward
+void CompletedHistory::printBackward(ServiceManager& sm){
     if(isEmpty()){
-        cout<<"No Completed Jobs to View"<<endl;
+        cout << "No completed jobs." << endl;
         return;
     }
+    cout << "Completed history: newest first" << endl;
     HistoryNode *t = tail;
     while(t != nullptr)
     {
-        cout<<"Job Id: "<<t->data.jobID<<endl;
-        cout<<"Customer Id: "<< t->data.customerID <<endl;
+        cout << t->data.jobID << " | Customer " << t->data.customerID
+             << " | " << sm.getServiceName(t->data.serviceID) << " | "
+             << t->data.pages;
+        if(t->data.pages == 1){
+            cout << " page";
+        }
+        else{
+            cout << " pages";
+        }
+        cout << " | EGP " << t->data.total << endl;
         t = t->previous;
     }
 }

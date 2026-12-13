@@ -107,15 +107,14 @@ void processNextJob(PrintQueue& queue, CompletedHistory& history) {
     cout << "Job ID: " << job.jobID << endl;
 }
 // Show History Oldest First
-void showOldestHistory(CompletedHistory& history) {
-    history.printForward();
+void showOldestHistory(CompletedHistory& history, ServiceManager& services){
+    history.printForward(services);
 }
-
 // Show History Newest First
-void showNewestHistory(CompletedHistory& history) {
-
-    history.printBackward();
+void showNewestHistory(CompletedHistory& history, ServiceManager& services){
+    history.printBackward(services);
 }
+
 // Change Service Price
 void changeServicePrice(ServiceManager& services) {
     int serviceID;
@@ -175,11 +174,11 @@ int main() {
                 break;
             }
             case 8: {
-                showOldestHistory(history);
+                showOldestHistory(history, services);
                 break;
             }
             case 9: {
-                showNewestHistory(history);
+                showNewestHistory(history, services);
                 break;
             }
             case 10: {

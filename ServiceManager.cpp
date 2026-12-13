@@ -95,4 +95,12 @@ void ServiceManager::undoPriceChange() {
     cout << "Undo complete: service " << serviceIdv2
          << " restored to EGP " << previous_price << endl;
 }
-
+//getting service name
+string ServiceManager::getServiceName(int id){
+    for(int i = 0 ; i < 3 ; i++){
+        if(services[i].serviceID == id){
+            return services[i].serviceName;
+        }
+    }
+    return "Unknown";
+}

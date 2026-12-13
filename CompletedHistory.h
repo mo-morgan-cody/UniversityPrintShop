@@ -1,5 +1,5 @@
 #pragma once
-
+#include "ServiceManager.h"
 #include "PrintQueue.h"
 #include <iostream>
 using namespace std;
@@ -24,8 +24,8 @@ private:
 public:
     CompletedHistory();
     void addCompletedJob(PrintQueue::PrintJob job);
-    void printForward();
-    void printBackward();
+    void printForward(ServiceManager& sm);
+    void printBackward(ServiceManager& sm);
     bool isEmpty();
     int get_count();
 
