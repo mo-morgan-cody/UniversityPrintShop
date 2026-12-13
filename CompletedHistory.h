@@ -6,18 +6,26 @@ using namespace std;
 class CompletedHistory {
 private:
     struct HistoryNode {
-        PrintJob data;
+        PrintQueue::PrintJob data; 
         HistoryNode* previous;
         HistoryNode* next;
+        HistoryNode(PrintQueue::PrintJob value){
+            data = value;
+            previous = nullptr;
+            next = nullptr;
+        }
     };
 
     HistoryNode* head;
     HistoryNode* tail;
+    int counter = 0;
+    
 
 public:
-    void addCompletedJob(PrintJob job);
+    void addCompletedJob(PrintQueue::PrintJob job);
     void printForward();
     void printBackward();
     bool isEmpty();
+    int get_count();
 
 };
