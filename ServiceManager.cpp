@@ -49,10 +49,10 @@ void ServiceManager::updatePrice(int serviceIDv, double newPrice){
         return;
     }
     //chicking the stack statues
-    if(isStackFull()){
-        cout<<"the stack undo is full!"<<endl;
+    if (isStackFull()) {
+        cout << "Undo history is full! No more actions can be undone." << endl;
         return;
-    }
+}
     for(int i = 0 ; i < 3 ; i++){
         if(services[i].serviceID == serviceIDv){
             //saving privious price
