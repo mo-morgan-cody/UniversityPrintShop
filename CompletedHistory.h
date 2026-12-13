@@ -3,10 +3,11 @@
 #include "PrintQueue.h"
 #include <iostream>
 using namespace std;
+
 class CompletedHistory {
 private:
     struct HistoryNode {
-        PrintQueue::PrintJob data; 
+        PrintQueue::PrintJob data;
         HistoryNode* previous;
         HistoryNode* next;
         HistoryNode(PrintQueue::PrintJob value){
@@ -18,15 +19,14 @@ private:
 
     HistoryNode* head;
     HistoryNode* tail;
-    int counter = 0;
-    
+    int counter;
 
 public:
     CompletedHistory();
+    ~CompletedHistory();                       // destructor
     void addCompletedJob(PrintQueue::PrintJob job);
     void printForward(ServiceManager& sm);
     void printBackward(ServiceManager& sm);
     bool isEmpty();
     int get_count();
-
 };

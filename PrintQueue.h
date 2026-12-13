@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include "ServiceManager.h"
 using namespace std;
 
 class PrintQueue {
@@ -9,8 +10,8 @@ public:
         int customerID;
         int serviceID;
         int pages;
-        double unitPrice;
-        double total;
+        int unitPrice;   // سعر الصفحة وقت التسجيل
+        int total;       // pages * unitPrice
     };
 
 private:
@@ -18,11 +19,12 @@ private:
     int front;
     int rear;
     int count;
+
 public:
     PrintQueue();
     void enqueue(PrintJob job);
     PrintJob dequeue();
-    void displayQueue();
+    void displayQueue(ServiceManager& sm);
     bool isFull();
     bool isEmpty();
 };
