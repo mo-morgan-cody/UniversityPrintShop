@@ -5,18 +5,24 @@ using namespace std;
 ServiceManager::ServiceManager() 
 {
     top = -1;
-    services[0] = {1 , "black & white" , 2};
-    services[1] = {2 , "black & white" , 5};
-    services[2] = {3 , "black & white" , 10};
+    services[0] = {1 , "Black-and-white" , 2};
+    services[1] = {2 , "Colour" , 5};
+    services[2] = {3 , "Photo printing" , 10};
 }
 
 //Display Services
+
 void ServiceManager::displayServices() {
-    for(int i = 0 ; i < 3 ; i++){
-        cout<<"Service Id: "<<services[i].serviceID<<"--"<<
-            "Service Name: "<<services[i].serviceName<<"--"<<
-            "Service Cost Per Page"<<services[i].pricePerPage<<endl;
-    }
+    cout << "ID  Service             Price per page" << endl;
+
+    cout << services[0].serviceID << "   " << services[0].serviceName
+         << "     " << "EGP " << services[0].pricePerPage << endl;
+
+    cout << services[1].serviceID << "   " << services[1].serviceName
+         << "              " << "EGP " << services[1].pricePerPage << endl;
+
+    cout << services[2].serviceID << "   " << services[2].serviceName
+         << "      " << "EGP " << services[2].pricePerPage << endl;
 }
 //getting servise's price
 double ServiceManager::getPrice(int id){

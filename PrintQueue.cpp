@@ -31,7 +31,7 @@ void PrintQueue::enqueue(PrintJob job){
 PrintQueue::PrintJob PrintQueue::dequeue() {
 
     if (isEmpty()) {
-        cout << "Print Queue is Empty!" << endl;
+        cout << "No wating job to delet!" << endl;
         return PrintJob{};
     }
 
@@ -45,7 +45,7 @@ PrintQueue::PrintJob PrintQueue::dequeue() {
 void PrintQueue::displayQueue() {
 
     if (isEmpty()) {
-        cout << "Print Queue is Empty!" << endl;
+        cout << "No wating jobs to display!" << endl;
         return;
     }
 
