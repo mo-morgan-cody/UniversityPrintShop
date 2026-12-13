@@ -22,6 +22,7 @@ private:
     
 
 public:
+    CompletedHistory();
     void addCompletedJob(PrintQueue::PrintJob job);
     void printForward();
     void printBackward();

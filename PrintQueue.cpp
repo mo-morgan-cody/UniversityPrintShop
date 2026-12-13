@@ -8,17 +8,17 @@ PrintQueue::PrintQueue(){
     count = 0;
 }
 //chick if the queue is full
-bool PrintQueue::isFull(){
+bool PrintQueue::isFull() {
     return count == 20;
 }
 //chick if the queue is full
-bool PrintQueue::isEmpty(){
-    return count == 20;
+bool PrintQueue::isEmpty() {
+    return count == 0;
 }
 //insert last jop
 void PrintQueue::enqueue(PrintJob job){
     if(isFull()){
-        cout << "Sorry, the print shop is at full capacity (20 jobs waiting).\n";        return;
+        cout << "Sorry, the print shop is at full capacity (20 jobs waiting ya king).\n";        return;
     }
     else{
         rear = (rear + 1) % 20;
@@ -28,16 +28,39 @@ void PrintQueue::enqueue(PrintJob job){
     }
 }
 //delete the first jop
-void PrintQueue::dequeue(){
-    //variable used to keep a copy from the jop befor changing the front place
-    PrintJob tempjop ;
-    if(isEmpty){
-        cout<<"no jop added to delete!"<<endl;
+PrintQueue::PrintJob PrintQueue::dequeue() {
+
+    if (isEmpty()) {
+        cout << "Print Queue is Empty!" << endl;
+        return PrintJob{};
+    }
+
+    PrintJob tempJob = jobs[front];
+
+    front = (front + 1) % 20;
+    count--;
+
+    return tempJob;
+}
+void PrintQueue::displayQueue() {
+
+    if (isEmpty()) {
+        cout << "Print Queue is Empty!" << endl;
         return;
     }
-    else{
-            tempjop = jobs[front];
-            front = (front + 1) % 20;
-            count--;
+
+    int indx = front;
+
+    for (int i = 0; i < count; i++) {
+
+        cout << "Job ID: " << jobs[indx].jobID << endl;
+        cout << "Customer ID: " << jobs[indx].customerID << endl;
+        cout << "Service ID: " << jobs[indx].serviceID << endl;
+        cout << "Pages: " << jobs[indx].pages << endl;
+        cout << "Total: " << jobs[indx].total << " EGP" << endl;
+
+        cout << "------------------------" << endl;
+
+        indx = (indx + 1) % 20;
     }
 }

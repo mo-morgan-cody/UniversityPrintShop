@@ -19,8 +19,10 @@ private:
     int rear;
     int count;
 public:
+    PrintQueue();
     void enqueue(PrintJob job);
-    void dequeue();
+    PrintJob dequeue();
+    void displayQueue();
     bool isFull();
     bool isEmpty();
 };
