@@ -8,7 +8,7 @@ class CompletedHistory {
 private:
     struct HistoryNode {
         PrintQueue::PrintJob data;
-        char completedAt[20];          // تاريخ ووقت ما خلصنا الشغل زي 2026-12-15 06:20
+        char completedAt[20];          // تاريخ ووقت ما خلصنا الشغل
         HistoryNode* previous;
         HistoryNode* next;
         HistoryNode(PrintQueue::PrintJob value){
@@ -25,7 +25,7 @@ private:
 
 public:
     CompletedHistory();
-    ~CompletedHistory();                       // destructor
+    ~CompletedHistory(); // destructor
     void addCompletedJob(PrintQueue::PrintJob job);
     void printForward(ServiceManager& sm);
     void printBackward(ServiceManager& sm);

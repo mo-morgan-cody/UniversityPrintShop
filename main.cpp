@@ -32,9 +32,9 @@ void registerCustomer(CustomerList& customers) {
 
     cout << "Customer ID: ";
     cin >> c.id;
-    if (cin.fail()) {               // كتب حاجه مش رقم
-        cin.clear();                // نرجع الـ cin يشتغل تاني
-        cin.ignore(1000, '\n');     // ونمسح الكلام الغلط من الـ buffer
+    if (cin.fail()) {               // user typed something that wasnot a number
+        cin.clear();                //re run the cin
+        cin.ignore(1000, '\n');     //clear the incorrect words from the buffer
         cout << "Invalid input; customer not registered." << endl;
         return;
     }
@@ -43,9 +43,9 @@ void registerCustomer(CustomerList& customers) {
         return;
     }
 
-    cin.ignore(1000, '\n');         // نمسح الانتر اللي سايبه عشان getline تشتغل صح
+    cin.ignore(1000, '\n');         // نمسح الانتر اللي سايبه عشان (getline) تشتغل صح
     cout << "Customer name: ";
-    getline(cin, c.name);           // getline بتقرا الاسم كله بالمسافات بتاعته
+    getline(cin, c.name);           // getline : بتقرا الاسم كله بالمسافات بتاعته
     if (c.name.length() == 0) {
         cout << "Name cannot be empty; customer not registered." << endl;
         return;
@@ -141,9 +141,9 @@ void cancelWaitingJob(PrintQueue& queue) {
     int jobID;
     cout << "Job ID: ";
     cin >> jobID;
-    if (cin.fail()) {               // كتب حاجه مش رقم
-        cin.clear();                // نرجع الـ cin يشتغل تاني
-        cin.ignore(1000, '\n');     // ونمسح الكلام الغلط من الـ buffer
+    if (cin.fail()) {               // user typed something that wasnot a number
+        cin.clear();                // //re run the cin
+        cin.ignore(1000, '\n');     //clear the incorrect words from the buffer
         cout << "Invalid input; nothing cancelled." << endl;
         return;
     }

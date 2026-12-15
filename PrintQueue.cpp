@@ -60,13 +60,13 @@ void PrintQueue::displayQueue(ServiceManager& sm) {
     }
 }
 
-// بنلاقي الـ job ونشيلها من غير ما يبوظ ترتيب الطابور
+// find the job then delete without change the queue
 bool PrintQueue::cancelJob(int jobID) {
     if (isEmpty()) {
         cout << "No waiting jobs to cancel." << endl;
         return false;
     }
-    // الاول بندور على مكانها في المصفوفه الدايره
+    // first find it in the circular queue
     int position = -1;
     int order = -1;
     int indx = front;
@@ -89,7 +89,9 @@ bool PrintQueue::cancelJob(int jobID) {
         jobs[current] = jobs[nextIndex];
         current = nextIndex;
     }
-    // والـ rear يرجع خطوه والعدد يقل والـ front مكانه ما يتغيرش
+    //The rear moves back one step, 
+    //the count decreases,
+    //and the front remains in its original position.
     rear = (rear - 1 + 20) % 20;
     count--;
     cout << "Job " << jobID << " cancelled." << endl;

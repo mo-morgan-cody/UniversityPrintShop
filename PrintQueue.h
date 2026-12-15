@@ -25,7 +25,7 @@ public:
     void enqueue(PrintJob job);
     PrintJob dequeue();
     void displayQueue(ServiceManager& sm);
-    bool cancelJob(int jobID);      // بتشيل الـ job من نص الطابور وبترجع true لو اتشالت
+    bool cancelJob(int jobID);  //It removes the job from the middle of the queue and returns true if it was successfully removed.
     bool isFull();
     bool isEmpty();
 };

@@ -16,9 +16,9 @@ private:
         int previousPrice;
     };
 
-    Service services[3];            // الخدمات كلها في مصفوفه
+    Service services[3];
     PriceChange priceChanges[20];   // ستاك بنسجل فيه السعر القديم قبل ما نغيره
-    int top;                        // -1 = empty --- 19 = full
+    int top;                        // -1 = empty , 19 = full
 
 public:
     ServiceManager();
