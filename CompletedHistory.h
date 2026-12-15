@@ -7,17 +7,16 @@ using namespace std;
 class CompletedHistory {
 private:
     struct HistoryNode {
-        PrintQueue::PrintJob data;
-        char completedAt[20];          // تاريخ ووقت ما خلصنا الشغل
-        HistoryNode* previous;
-        HistoryNode* next;
-        HistoryNode(PrintQueue::PrintJob value){
-            data = value;
-            completedAt[0] = '\0';    // فاضيه لحد ما نحط فيها الوقت
-            previous = nullptr;
-            next = nullptr;
-        }
-    };
+    PrintQueue::PrintJob data;
+    string time_1;            // الوقت اللي خلصنا فيه الشغل
+    HistoryNode* previous;
+    HistoryNode* next;
+    HistoryNode(PrintQueue::PrintJob value){
+        data = value;
+        previous = nullptr;
+        next = nullptr;
+    }
+};
 
     HistoryNode* head;
     HistoryNode* tail;
