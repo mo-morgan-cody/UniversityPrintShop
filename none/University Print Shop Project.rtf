@@ -1,0 +1,304 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 .AppleSystemUIFontMonospaced-Regular;}
+{\colortbl;\red255\green255\blue255;\red255\green255\blue255;\red11\green11\blue11;}
+{\*\expandedcolortbl;;\cssrgb\c100000\c100000\c100000\c92941;\cssrgb\c4314\c4314\c4314;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh9000\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Data Structures | C++ | Team project 1\
+University Print Shop\
+Management System\
+DATA STRUCTURES PROJECT | C++ | STUDENT BRIEF\
+Team: 3 students.\
+Build a console application for a university print shop. The application registers customers,\
+queues printing requests, stores completed jobs, and allows service price changes to be undone.\
+The main focus is implementing and understanding data structures, supported by structured\
+programming and OOP.\
+Required program features\
+\'95 Register a customer with a unique ID and a name; search for a customer and display all\
+customers.\
+\'95 Display the three printing services and their current prices.\
+\'95 Submit a print job for an existing customer and display waiting jobs in arrival order.\
+\'95 Process the next waiting job and add it to completed history.\
+\'95 Display completed history from oldest to newest and from newest to oldest.\
+\'95 Change a service price and undo the most recent price change. Repeated undo is supported;\
+redo is not required.\
+Required data structures\
+Structure Required use\
+Array Store the three printing services and their prices.\
+Singly linked list Store customers. Implement insertion, search, traversal, and cleanup.\
+Doubly linked list Store completed jobs. Append at the tail, traverse in both directions, and clean\
+up.\
+Circular array queue Store up to 20 waiting jobs. Implement enqueue, dequeue, and display.\
+Array stack Store up to 20 price-change records. Implement push, pop, and undo.\
+Pointers Allocate, connect, traverse, and delete linked-list nodes using new and delete.\
+Use every structure in the actual application. Unused demonstration code does not satisfy a requirement.\cb1 \
+\cb3 \'a0\cb1 \
+\cb3 Data Structures | C++ | Team project 2\
+Implementation and behaviour\
+Records and initial data\
+A customer has an ID and name. A service has an ID, name, and price per page. A print job has a\
+unique job ID, customer ID, service ID, page count, and the unit price captured when it was\
+submitted. Its total is page count multiplied by that captured price. A price-change record stores\
+the service ID and its previous price.\
+Start with service 1: black-and-white at EGP 2 per page; service 2: colour at EGP 5; service 3:\
+photo printing at EGP 10. Use positive whole-number EGP prices to keep arithmetic simple.\
+These are project sample prices.\
+Programming requirements\
+\'95 Implement the required structures yourself. Do not use vector, list, deque, stack, queue, map,\
+or ready-made container implementations. Standard string and stream input/output are\
+allowed.\
+\'95 Use classes with private data and public operations for the structures. Keep menu handling\
+separate from data-structure operations. Use functions, loops, conditions, and parameters\
+appropriately. Inheritance and templates are not required.\
+\'95 Use head and tail pointers for completed history, and maintain both next and previous links.\
+Store job values in the queue and history; do not keep pointers into reusable queue slots.\
+\'95 Release all allocated nodes with destructors or cleanup functions called before exit. Pass\
+structures by reference where needed and avoid copying objects that own nodes.\
+\'95 Reject duplicate customer IDs, unknown customer or service IDs, nonpositive page counts or\
+prices, and invalid menu input. Handle empty and full structures without crashing.\
+\'95 On a full queue, reject the new job. On a full undo stack, reject the price change. Failed\
+operations must leave existing data unchanged.\
+\'95 A successful process operation moves exactly the oldest waiting job into history. A successful\
+price change first records the old price. Undo restores that price and removes its record; it\
+does not create another undo record.\
+Example of correct behaviour\
+Submit jobs 101, 102, and 103, then process twice. The queue must contain only 103.\
+Completed history must show 101, 102 forward and 102, 101 backward. If job 101 was\
+submitted for 4 black-and-white pages at EGP 2, its total remains EGP 8 even after that service\
+price changes to EGP 3.\
+Scope: a console program that runs in memory. No GUI, database, accounts, network features,\
+or file saving is required.\cb1 \
+\cb3 \'a0\cb1 \
+\cb3 Data Structures | C++ | Team project 3\
+Suggested work and submission\
+Stage Suggested work Target\
+1\
+Agree on record fields and function interfaces. Build and\
+test the service array, customer list, and circular queue\
+separately.\
+Customers can be added and\
+found; jobs can enter and leave\
+the queue.\
+2\
+Implement completed history and price undo. Connect\
+all operations to the console menu.\
+The full submission, processing,\
+history, and undo workflow runs.\
+3\
+Test edge cases, fix errors, check cleanup, prepare the\
+README, and review each structure.\
+A compiling final program and\
+complete submission package.\
+Suggested division of work\
+Student A: service array, menu/input handling, and price stack. Student B: customer list and\
+job submission/validation. Student C: circular queue, completed history, and job processing.\
+Share integration and testing. Each student must review another member's work and\
+understand the whole application.\
+Required tests\
+Record the actions, expected result, and actual result for these tests:\
+\'95 Duplicate customer ID; unknown customer; invalid service; zero/negative values; nonnumeric\
+menu input.\
+\'95 Empty queue processing, empty history display, and undo with an empty stack.\
+\'95 Queue capacity 20, rejection of job 21, and wraparound after several dequeues followed by\
+new enqueues.\
+\'95 History with zero, one, and several jobs; verify both traversal directions.\
+\'95 Two price changes to the same service followed by two undos; stack capacity 20 and rejection\
+of change 21.\
+\'95 Existing job totals after a price change; linked-node cleanup at exit.\
+Submit one ZIP file per team\
+Submit PrintShop_TeamXX.zip containing your .cpp and .h source files and one\
+README.pdf. The README must explain how the code works, including the main program flow,\
+classes, and data structures. Include test cases with their inputs or actions, expected results,\
+actual results, and screenshots showing the program output. No separate report is required.\
+Your source must compile in the course C++ environment.\cb1 \
+\cb3 \'a0\cb1 \
+\cb3 Data Structures | C++ | Team project 4\
+Example console screens\
+These are illustrative layouts, not screenshots of a finished application. Your wording, spacing,\
+menu numbers, and generated job IDs may differ. The data, calculations, processing order, and\
+rejection behaviour must be correct. In these examples, text after > is typed by the user.\
+Main menu\
+UNIVERSITY PRINT SHOP\
+1. Register customer 7. Process next job\
+2. Find customer 8. History oldest first\
+3. List customers 9. History newest first\
+4. Show services 10. Change service price\
+5. Submit print job 11. Undo price change\
+6. Show waiting jobs 0. Exit\
+Choice: > 4\
+ID Service Price per page\
+1 Black-and-white EGP 2\
+2 Colour EGP 5\
+3 Photo printing EGP 10\
+Test 1 Register and find a customer\
+Choice: > 1\
+Customer ID: > 11\
+Customer name: > Mona Ali\
+Customer registered successfully.\
+Choice: > 2\
+Customer ID: > 11\
+Customer found: 11 | Mona Ali\
+Expected state: the customer list contains one customer with ID 11 and name Mona Ali.\
+Displaying all customers must include this record.\
+Test 2 Submit a valid print job\
+Continue from Test 1 using the initial service prices and an empty queue. Example generated\
+job IDs begin at 101.\
+Choice: > 5\
+Customer ID: > 11\
+Service ID: > 1\
+Number of pages: > 4\
+Job 101 added to waiting queue.\
+Unit price: EGP 2 | Total: EGP 8\
+Choice: > 6\
+Job Customer Service Pages Unit price Total\
+101 11 Black-and-white 4 EGP 2 EGP 8\cb1 \
+\cb3 \'a0\cb1 \
+\cb3 Data Structures | C++ | Team project 5\
+Examples for processing and undo\
+Test 3 Queue order and completed history\
+Continue from Test 2. Submit job 102 for customer 11, service 2, 2 pages; then job 103 for\
+customer 11, service 3, 1 page. Both totals are EGP 10. The queue must show 101, 102, 103.\
+Process the next job twice.\
+Choice: > 7\
+Processed job 101 | Customer 11 | Total EGP 8\
+Choice: > 7\
+Processed job 102 | Customer 11 | Total EGP 10\
+Choice: > 6\
+Waiting jobs: 1\
+103 | Customer 11 | Photo printing | 1 page | EGP 10\
+Choice: > 8\
+Completed history: oldest first\
+101 | Customer 11 | Black-and-white | 4 pages | EGP 8\
+102 | Customer 11 | Colour | 2 pages | EGP 10\
+Choice: > 9\
+Completed history: newest first\
+102 | Customer 11 | Colour | 2 pages | EGP 10\
+101 | Customer 11 | Black-and-white | 4 pages | EGP 8\
+Check: completed jobs are no longer waiting. Reversing the display order must not change\
+which job is processed next. With exactly one completed job, both history directions show that\
+same single job.\
+Test 4 Two price changes and two undos\
+Start a fresh run with the initial prices and an empty undo stack. Change service 1 from EGP 2 to\
+EGP 3, then from EGP 3 to EGP 4. Other service prices remain unchanged.\
+Change service 1 to: > 3\
+Service 1 price changed: EGP 2 to EGP 3\
+Change service 1 to: > 4\
+Service 1 price changed: EGP 3 to EGP 4\
+Choice: > 11\
+Undo complete: service 1 restored to EGP 3\
+Choice: > 11\
+Undo complete: service 1 restored to EGP 2\
+Choice: > 11\
+No price changes to undo.\cb1 \
+\cb3 \'a0\cb1 \
+\cb3 Data Structures | C++ | Team project 6\
+Price preservation and README examples\
+Test 5 Keep the price captured by each job\
+Start fresh and register customer 11. Submit a 4-page service 1 job at EGP 2 per page: total EGP\
+8. Change service 1 to EGP 3 and submit another 4-page job: total EGP 12. Undo the price\
+change.\
+After undo Expected value\
+Current service 1 price EGP 2 per page\
+First submitted job Unit price EGP 2; total EGP 8\
+Second submitted job Unit price EGP 3; total EGP 12\
+Display and process both jobs to confirm their stored prices and totals remain unchanged.\
+How a test entry in the README should look\
+Field Example entry\
+Test and setup Queue order: customer 11 exists; queue and history are empty; prices are initial\
+values.\
+Input or actions Submit service 1 / 4 pages, service 2 / 2 pages, and service 3 / 1 page. Process\
+twice.\
+Expected result Only the third job is waiting. History shows the first two forward and the second\
+then first backward. Totals: EGP 8, 10, and 10.\
+Actual result and\
+image\
+Write what your own run displayed, state pass or fail, and embed a screenshot of\
+that output.\
+Use screenshots from your own running program. Include readable menu/input and output where relevant, and\
+label images with the matching test. The sample console text in this brief is a layout guide, not evidence that\
+your program passed. Keep all explanations, test entries, and images inside README.pdf.\cb1 \
+\cb3 \'a0\cb1 \
+\cb3 Data Structures | C++ | Team project 7\
+Examples for invalid and empty cases\
+Run each row independently from a fresh program with initial prices, customer 11 registered,\
+and empty queue, history, and undo stack, unless the row specifies otherwise. Compare the\
+meaning of the message and the stored data; exact wording is flexible.\
+Test Input or action Expected output and state\
+6\
+Register customer ID 11 again with any\
+name.\
+Customer ID already exists. The original record is\
+unchanged; no duplicate is added.\
+7 Find customer ID 99. Customer not found. Customer list is unchanged.\
+8\
+Submit a job for customer 99, service 1,\
+4 pages.\
+Customer not found; job not added. Queue remains\
+empty.\
+9\
+Submit for customer 11, service 9, 4\
+pages.\
+Invalid service ID; job not added. Queue remains\
+empty.\
+10 Submit for customer 11, service 1, 0\
+pages. Repeat with -2 pages.\
+Page count must be positive. Neither attempt adds a\
+job.\
+11 Change service 1 price to 0. Repeat with\
+-3.\
+Price must be positive. Current price remains EGP 2;\
+undo stack stays empty.\
+12 Process the next job with an empty\
+queue.\
+No waiting jobs to process. History remains empty.\
+13 Display history in both directions before\
+processing any job. No completed jobs. Both operations return safely.\
+14 Undo before any valid price change. No price changes to undo. All prices remain\
+unchanged.\
+15 Enter x at the menu; then enter the\
+services option.\
+Invalid input; please enter a menu number. Program\
+recovers and displays the services.\
+16 Enter menu option 99; then a valid\
+option.\
+Invalid menu option. Program accepts the next valid\
+choice.\
+17 Change service 99 price to 3. Invalid service ID. No price changes; undo stack\
+remains empty.\
+Your program may reject immediately or request the invalid field again. In either design, it must not crash, loop\
+forever, or partly create a rejected job. A failed price change must not add an undo entry.\cb1 \
+\cb3 \'a0\cb1 \
+\cb3 Data Structures | C++ | Team project 8\
+Capacity and wraparound tests\
+Test 18 Full queue and circular wraparound\
+Start fresh, register customer 11, and submit 20 jobs for service 1 with 1 page each. For this\
+example their IDs are 101 through 120. Every total is EGP 2.\
+Action Expected result\
+Attempt one more job. Queue is full; job not added. The original 20 jobs remain in\
+order.\
+Process 12 jobs. Completed: 101 through 112. Waiting: 113 through 120, in that\
+order; 8 jobs remain.\
+Submit 12 more valid jobs, labelled 121\
+through 132.\
+Queue accepts all 12. Waiting order is 113 through 132; size is\
+20. This exercises wraparound.\
+Attempt another job. Queue is full; no existing job is overwritten.\
+Process all 20 waiting jobs, then\
+process once more.\
+Processed order: 113 through 132. Queue becomes empty; the\
+extra process operation reports no waiting jobs.\
+If your generator skips an ID after rejection, use your actual IDs and verify the same arrival order. Capacity is\
+based on the number of jobs, not their IDs.\
+Test 19 Full undo stack and reuse after pop\
+Start fresh. Change service 1 successively to EGP 3, 4, 5, and so on through EGP 22. These are\
+20 valid changes, so the undo stack is full. Attempt EGP 23: the change must be rejected and\
+the current price must stay EGP 22. Undo once: the price becomes EGP 21. Now changing to EGP\
+23 must succeed because one stack position is available.\
+Test 20 Undo across different services\
+Start fresh. Change service 1 from EGP 2 to EGP 3, then service 2 from EGP 5 to EGP 7. The first\
+undo restores service 2 to EGP 5 while service 1 stays EGP 3. The second undo restores service\
+1 to EGP 2. Service 3 remains EGP 10 throughout.\cb1 \
+}
