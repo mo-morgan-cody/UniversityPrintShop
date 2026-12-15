@@ -8,10 +8,12 @@ class CompletedHistory {
 private:
     struct HistoryNode {
         PrintQueue::PrintJob data;
+        char completedAt[20];          // تاريخ ووقت ما خلصنا الشغل زي 2026-12-15 06:20
         HistoryNode* previous;
         HistoryNode* next;
         HistoryNode(PrintQueue::PrintJob value){
             data = value;
+            completedAt[0] = '\0';    // فاضيه لحد ما نحط فيها الوقت
             previous = nullptr;
             next = nullptr;
         }

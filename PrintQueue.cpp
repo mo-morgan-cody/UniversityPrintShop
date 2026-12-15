@@ -59,3 +59,39 @@ void PrintQueue::displayQueue(ServiceManager& sm) {
         indx = (indx + 1) % 20;
     }
 }
+
+// بنلاقي الـ job ونشيلها من غير ما يبوظ ترتيب الطابور
+bool PrintQueue::cancelJob(int jobID) {
+    if (isEmpty()) {
+        cout << "No waiting jobs to cancel." << endl;
+        return false;
+    }
+    // الاول بندور على مكانها في المصفوفه الدايره
+    int position = -1;
+    int order = -1;
+    int indx = front;
+    for (int i = 0; i < count; i++) {
+        if (jobs[indx].jobID == jobID) {
+            position = indx;
+            order = i;
+            break;
+        }
+        indx = (indx + 1) % 20;
+    }
+    if (position == -1) {
+        cout << "Job " << jobID << " not found in waiting queue; nothing cancelled." << endl;
+        return false;
+    }
+    // بنسحب اللي بعدها كله خطوه لورا عشان الترتيب يفضل زي ما هو
+    int current = position;
+    for (int i = order; i < count - 1; i++) {
+        int nextIndex = (current + 1) % 20;
+        jobs[current] = jobs[nextIndex];
+        current = nextIndex;
+    }
+    // والـ rear يرجع خطوه والعدد يقل والـ front مكانه ما يتغيرش
+    rear = (rear - 1 + 20) % 20;
+    count--;
+    cout << "Job " << jobID << " cancelled." << endl;
+    return true;
+}

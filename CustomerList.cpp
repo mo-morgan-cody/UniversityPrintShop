@@ -7,11 +7,11 @@ CustomerList::CustomerList(){
     head = nullptr;
 }
 
-// destructor: بيمشي على القائمة ويعمل delete لكل node
+// بيمشي على القايمه نود نود ويعمل delete لكل واحد
 CustomerList::~CustomerList(){
     CustomerNode* current = head;
     while(current != nullptr){
-        CustomerNode* nextNode = current->next;   // نحفظ اللي بعده قبل المسح
+        CustomerNode* nextNode = current->next;   // بنحفظ اللي بعده قبل ما نمسح
         delete current;
         current = nextNode;
     }

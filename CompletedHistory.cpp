@@ -1,6 +1,14 @@
 #include <iostream>
+#include <ctime>
 using namespace std;
 #include "CompletedHistory.h"
+
+// بناخد التاريخ والوقت من ساعه الجهاز ونحطهم في النص
+static void getCurrentDateTime(char* buffer, int size){
+    time_t now = time(0);
+    struct tm* local = localtime(&now);
+    strftime(buffer, size, "%Y-%m-%d %H:%M", local);
+}
 
 CompletedHistory::CompletedHistory(){
     head = nullptr;
@@ -8,7 +16,7 @@ CompletedHistory::CompletedHistory(){
     counter = 0;
 }
 
-// destructor: بيمسح كل الـ nodes من head لحد النهاية
+// بيمسح النودز من الاول لاخر القايمه
 CompletedHistory::~CompletedHistory(){
     HistoryNode* current = head;
     while(current != nullptr){
@@ -28,6 +36,7 @@ bool CompletedHistory::isEmpty(){
 // insert at the tail
 void CompletedHistory::addCompletedJob(PrintQueue::PrintJob job){
     HistoryNode* hn = new HistoryNode(job);
+    getCurrentDateTime(hn->completedAt, 20);   // بنحط الوقت جوه النوده نفسها
     if(head == nullptr){
         head = hn;
         tail = hn;
@@ -61,7 +70,8 @@ void CompletedHistory::printForward(ServiceManager& sm){
         else{
             cout << " pages";
         }
-        cout << " | EGP " << n->data.total << endl;
+        cout << " | EGP " << n->data.total
+             << " | " << n->completedAt << endl;
         n = n->next;
     }
 }
@@ -83,7 +93,8 @@ void CompletedHistory::printBackward(ServiceManager& sm){
         else{
             cout << " pages";
         }
-        cout << " | EGP " << t->data.total << endl;
+        cout << " | EGP " << t->data.total
+             << " | " << t->completedAt << endl;
         t = t->previous;
     }
 }

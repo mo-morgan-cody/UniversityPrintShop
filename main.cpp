@@ -16,11 +16,12 @@ void showMenu() {
     cout << "4. Show services" << endl;
     cout << "5. Submit print job" << endl;
     cout << "6. Show waiting jobs" << endl;
-    cout << "7. Process next job" << endl;
-    cout << "8. History oldest first" << endl;
-    cout << "9. History newest first" << endl;
-    cout << "10. Change service price" << endl;
-    cout << "11. Undo price change" << endl;
+    cout << "7. Cancel waiting job" << endl;
+    cout << "8. Process next job" << endl;
+    cout << "9. History oldest first" << endl;
+    cout << "10. History newest first" << endl;
+    cout << "11. Change service price" << endl;
+    cout << "12. Undo price change" << endl;
     cout << "0. Exit" << endl;
     cout << "========================================" << endl;
 }
@@ -31,9 +32,9 @@ void registerCustomer(CustomerList& customers) {
 
     cout << "Customer ID: ";
     cin >> c.id;
-    if (cin.fail()) {               // المستخدم كتب حاجة مش رقم
-        cin.clear();                // نرجّع الـ cin يشتغل تاني
-        cin.ignore(1000, '\n');     // نمسح الكلام الغلط من الـ buffer
+    if (cin.fail()) {               // كتب حاجه مش رقم
+        cin.clear();                // نرجع الـ cin يشتغل تاني
+        cin.ignore(1000, '\n');     // ونمسح الكلام الغلط من الـ buffer
         cout << "Invalid input; customer not registered." << endl;
         return;
     }
@@ -42,9 +43,9 @@ void registerCustomer(CustomerList& customers) {
         return;
     }
 
-    cin.ignore(1000, '\n');         // نمسح سطر جديد (Enter) عشان getline تشتغل صح
+    cin.ignore(1000, '\n');         // نمسح الانتر اللي سايبه عشان getline تشتغل صح
     cout << "Customer name: ";
-    getline(cin, c.name);           // getline بتقرا الاسم كله بمسافاته
+    getline(cin, c.name);           // getline بتقرا الاسم كله بالمسافات بتاعته
     if (c.name.length() == 0) {
         cout << "Name cannot be empty; customer not registered." << endl;
         return;
@@ -81,7 +82,6 @@ void listCustomers(CustomerList& customers) {
 void showServices(ServiceManager& services) {
     services.displayServices();
 }
-
 
 void submitPrintJob(CustomerList& customers, PrintQueue& queue,ServiceManager& services, int& nextJobID) {
     PrintQueue::PrintJob job;
@@ -135,6 +135,19 @@ void submitPrintJob(CustomerList& customers, PrintQueue& queue,ServiceManager& s
 }
 void showWaitingJobs(PrintQueue& queue, ServiceManager& services) {
     queue.displayQueue(services);
+}
+
+void cancelWaitingJob(PrintQueue& queue) {
+    int jobID;
+    cout << "Job ID: ";
+    cin >> jobID;
+    if (cin.fail()) {               // كتب حاجه مش رقم
+        cin.clear();                // نرجع الـ cin يشتغل تاني
+        cin.ignore(1000, '\n');     // ونمسح الكلام الغلط من الـ buffer
+        cout << "Invalid input; nothing cancelled." << endl;
+        return;
+    }
+    queue.cancelJob(jobID);
 }
 
 void processNextJob(PrintQueue& queue, CompletedHistory& history) {
@@ -194,7 +207,7 @@ int main() {
         cout << "Choice: ";
         cin >> choice;
         if (cin.fail()) {
-            if (cin.eof()) {        // المدخلات خلصت: نخرج بدل ما نلف للأبد
+            if (cin.eof()) {        // المدخلات خلصت فبنخرج بدل ما نلف على الفاضي
                 break;
             }
             cin.clear();
@@ -236,25 +249,30 @@ int main() {
             }
             case 7:
             {
-                processNextJob(queue, history);
+                cancelWaitingJob(queue);
                 break;
             }
             case 8:
             {
-                showOldestHistory(history, services);
+                processNextJob(queue, history);
                 break;
             }
             case 9:
             {
-                showNewestHistory(history, services);
+                showOldestHistory(history, services);
                 break;
             }
             case 10:
             {
-                changeServicePrice(services);
+                showNewestHistory(history, services);
                 break;
             }
             case 11:
+            {
+                changeServicePrice(services);
+                break;
+            }
+            case 12:
             {
                 undoPriceChange(services);
                 break;

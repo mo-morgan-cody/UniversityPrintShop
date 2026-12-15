@@ -16,8 +16,8 @@ private:
         int previousPrice;
     };
 
-    Service services[3];            // Array: الخدمات
-    PriceChange priceChanges[20];   // Array Stack: تغييرات الأسعار
+    Service services[3];            // الخدمات كلها في مصفوفه
+    PriceChange priceChanges[20];   // ستاك بنسجل فيه السعر القديم قبل ما نغيره
     int top;                        // -1 = empty --- 19 = full
 
 public:
@@ -28,7 +28,7 @@ public:
     void undoPriceChange();
 
     string getServiceName(int id);
-    int getPrice(int id);           // بترجّع -1 لو الخدمة مش موجودة
+    int getPrice(int id);           // لو الخدمه مش موجوده بترجع -1
 
     bool isStackEmpty();
     bool isStackFull();

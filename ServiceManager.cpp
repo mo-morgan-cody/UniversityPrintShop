@@ -49,9 +49,9 @@ bool ServiceManager::isStackEmpty(){
     return top == -1;
 }
 
-// push: بنسجّل السعر القديم وبعدين نغيّر
+// بنحفظ السعر القديم الاول وبعد كده نغيره
 void ServiceManager::updatePrice(int serviceIDv, int newPrice){
-    // 1) نتأكد إن الخدمة موجودة
+    // الاول نتأكد ان الخدمه موجوده
     int index = -1;
     for(int i = 0; i < 3; i++){
         if(services[i].serviceID == serviceIDv){
@@ -62,12 +62,12 @@ void ServiceManager::updatePrice(int serviceIDv, int newPrice){
         cout << "Invalid service ID." << endl;
         return;
     }
-    // 2) السعر لازم موجب
+    // وبعدها نتأكد ان السعر موجب
     if(newPrice <= 0){
         cout << "Price must be positive." << endl;
         return;
     }
-    // 3)  stack مش مليان
+    // وكمان نشوف الستاك مش مليان
     if(isStackFull()){
         cout << "Undo history is full. Price change rejected." << endl;
         return;
@@ -81,7 +81,7 @@ void ServiceManager::updatePrice(int serviceIDv, int newPrice){
          << " to EGP " << newPrice << endl;
 }
 
-// pop: بنرجّع السعر القديم ونشيل التسجيل (من غير push جديد)
+// بنرجع السعر القديم ونشيله من الستاك بس من غير ما نسجل حاجه جديده
 void ServiceManager::undoPriceChange() {
     if(isStackEmpty()){
         cout << "No price changes to undo." << endl;

@@ -10,7 +10,7 @@ public:
         int customerID;
         int serviceID;
         int pages;
-        int unitPrice;   // سعر الصفحة وقت التسجيل
+        int unitPrice;   // سعر الصفحه وقت ما سجلنا الشغل
         int total;       // pages * unitPrice
     };
 
@@ -25,6 +25,7 @@ public:
     void enqueue(PrintJob job);
     PrintJob dequeue();
     void displayQueue(ServiceManager& sm);
+    bool cancelJob(int jobID);      // بتشيل الـ job من نص الطابور وبترجع true لو اتشالت
     bool isFull();
     bool isEmpty();
 };

@@ -18,10 +18,10 @@ private:
     CustomerNode* head;
 public:
     CustomerList();
-    ~CustomerList();                              // destructor: بيمسح كل الـ nodes
+    ~CustomerList();                              // بيمسح كل النودز عشان مفيش حاجه تفضل في الميموري
     void addCustomer(Customer customer);
-    bool findCustomer(int id);                    // بتدوّر من غير ما تطبع حاجة
-    bool getCustomer(int id, Customer& result);   // بتدوّر وتنسخ العميل في result
+    bool findCustomer(int id);                    // بتدور وبس من غير ما تطبع حاجه
+    bool getCustomer(int id, Customer& result);   // بتدور وتاخد العميل وتحطه في result
     void displayCustomers();
     bool isEmpty();
 };
