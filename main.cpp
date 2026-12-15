@@ -1,6 +1,6 @@
 #include <iostream>
 using namespace std;
-
+#include "PaperStock/PaperStock.h"
 #include "CustomerList.h"
 #include "PrintQueue.h"
 #include "CompletedHistory.h"
@@ -22,6 +22,7 @@ void showMenu() {
     cout << "10. History newest first" << endl;
     cout << "11. Change service price" << endl;
     cout << "12. Undo price change" << endl;
+    cout << "13. Paper Stock Management" << endl;
     cout << "0. Exit" << endl;
     cout << "========================================" << endl;
 }
@@ -195,12 +196,122 @@ void changeServicePrice(ServiceManager& services) {
 void undoPriceChange(ServiceManager& services) {
     services.undoPriceChange();
 }
+void paperStockMenu(PaperStock& paperStock) {
+    int choice;
+    int id;
+    int quantity;
+    string name;
+
+    do {
+        cout << "\n========================================\n";
+        cout << "          PAPER STOCK MANAGEMENT\n";
+        cout << "========================================\n";
+        cout << "1. Receive Paper\n";
+        cout << "2. Check Paper Stock\n";
+        cout << "3. Issue Paper\n";
+        cout << "4. Display All Papers\n";
+        cout << "0. Back to Main Menu\n";
+        cout << "========================================\n";
+
+        cout << "Choice: ";
+        cin >> choice;
+
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Invalid input. Please enter a number.\n";
+            continue;
+        }
+
+        switch (choice) {
+
+        case 1:
+            cout << "Paper ID: ";
+            cin >> id;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid ID.\n";
+                break;
+            }
+
+            cout << "Paper Name: ";
+            cin >> ws;
+            getline(cin, name);
+
+            cout << "Quantity: ";
+            cin >> quantity;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid quantity.\n";
+                break;
+            }
+
+            paperStock.receivePaper(id, name, quantity);
+            break;
+
+        case 2:
+            cout << "Paper ID: ";
+            cin >> id;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid ID.\n";
+                break;
+            }
+
+            paperStock.checkStock(id);
+            break;
+
+        case 3:
+            cout << "Paper ID: ";
+            cin >> id;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid ID.\n";
+                break;
+            }
+
+            cout << "Quantity: ";
+            cin >> quantity;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid quantity.\n";
+                break;
+            }
+
+            paperStock.issuePaper(id, quantity);
+            break;
+
+        case 4:
+            paperStock.listStock();
+            break;
+
+        case 0:
+            cout << "Returning to Main Menu...\n";
+            break;
+
+        default:
+            cout << "Invalid menu option.\n";
+        }
+
+    } while (choice != 0);
+}
 int main() {
     int choice = -1;
     CustomerList customers;
     PrintQueue queue;
     CompletedHistory history;
     ServiceManager services;
+    PaperStock paperStock;
     int nextJobID = 101;
     do {
         showMenu();
@@ -275,6 +386,11 @@ int main() {
             case 12:
             {
                 undoPriceChange(services);
+                break;
+            }
+            case 13:
+            {
+                paperStockMenu(paperStock);
                 break;
             }
             case 0:
