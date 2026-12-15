@@ -22,7 +22,7 @@ bool CustomerList::isEmpty(){
     return head == nullptr;
 }
 
-// search (silent)
+// search
 bool CustomerList::findCustomer(int id){
     CustomerNode* s = head;
     while(s != nullptr){
